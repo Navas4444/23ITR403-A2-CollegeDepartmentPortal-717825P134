@@ -1,0 +1,13 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<h1>Course catalogue</h1>
+<form class="bar" action="/courses"><input name="q" aria-label="Search" placeholder="Course title or department" th:value="${q}"><button>Search</button><a href="/courses">Clear</a></form>
+<div class="panel"><table><tr><th>Code</th><th>Course</th><th>Credits</th><th>Semester</th><th>Room</th><th>Seats</th><th>Department</th><th>Actions</th></tr>
+<tr th:each="x : ${result.content}"><td th:text="${x.code}"></td><td th:text="${x.title}"></td><td th:text="${x.credits}"></td><td th:text="${x.semester}"></td><td th:text="${x.room}"></td><td th:text="${x.capacity}"></td><td th:text="${x.department.name}"></td><td><form class="actions" method="post" action="/course/delete" onsubmit="return confirm('Delete this record?')"><a th:href="@{/course(id=${x.id})}">Edit</a><button class="danger" name="id" th:value="${x.id}">Delete</button></form></td></tr></table></div>
+<nav><span th:text="|${result.totalElements} courses|"></span>
+<a th:if="${result.hasPrevious()}" th:href="@{/courses(q=${q},page=${result.number - 1})}">Previous</a>
+<a th:if="${result.hasNext()}" th:href="@{/courses(q=${q},page=${result.number + 1})}">Next</a></nav>
+</main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>

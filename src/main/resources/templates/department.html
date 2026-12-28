@@ -1,0 +1,14 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<h1>Department details</h1>
+<form class="edit panel" action="/department" method="post" th:object="${department}">
+<input type="hidden" th:field="*{id}">
+<p class="error" th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+<label>Name<input required th:field="*{name}" ></label>
+<label>Head of department<input required th:field="*{hod}" ></label>
+<label>Block<input required th:field="*{block}" ></label>
+<button>Save department</button> <a href="/departments">Cancel</a></form>
+</main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>

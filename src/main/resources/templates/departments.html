@@ -1,0 +1,9 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<h1>Departments</h1><nav><a class="btn" href="/department">+ Add department</a></nav>
+<div class="panel"><table><tr><th>Department</th><th>Head</th><th>Block</th><th>Actions</th></tr>
+<tr th:each="x : ${departments}"><td><a th:href="@{/departments/{id}(id=${x.id})}" th:text="${x.name}"></a></td><td th:text="${x.hod}"></td><td th:text="${x.block}"></td><td><form class="actions" method="post" action="/department/delete" onsubmit="return confirm('Delete this record?')"><a th:href="@{/department(id=${x.id})}">Edit</a><button class="danger" name="id" th:value="${x.id}">Delete</button></form></td></tr></table></div>
+</main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<h1>Course details</h1>
+<form class="edit panel" action="/course" method="post" th:object="${course}">
+<input type="hidden" th:field="*{id}">
+<p class="error" th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+<label>Code<input required th:field="*{code}" ></label>
+<label>Title<input required th:field="*{title}" ></label>
+<label>Credits (1–5)<input required th:field="*{credits}" type="number"></label>
+<label>Semester (1–8)<input required th:field="*{semester}" type="number"></label>
+<label>Room<input required th:field="*{room}" ></label>
+<label>Seat capacity (1–120)<input required th:field="*{capacity}" type="number"></label>
+<label>Department<select required th:field="*{department}"><option value="">Select department</option><option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option></select></label><button>Save course</button> <a href="/courses">Cancel</a></form>
+</main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>
