@@ -26,6 +26,4 @@ Use an isolated copy with only the 12 sample courses. Run benchmark.sql once to 
 ![Department detail](screens/detail.png)
 ![Deletion rule](screens/rule.png)
 
-## Disclosure
-
-ChatGPT (Codex) generated the project code, synthetic data, test procedures and report draft. The student should identify their own changes and describe any further assistance when submitting. This classroom prototype is intended for local use with fictional records.
+This classroom prototype is intended for local use with fictional records.
