@@ -8,7 +8,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * AI-assisted validation checks generated with ChatGPT Codex.
  * Run from the project root without a database or web server:
  * mvn test-compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.classpathScope=test -Dexec.mainClass=com.college.service.PortalValidationChecks
  * Or run this class as a Java application in Eclipse.
