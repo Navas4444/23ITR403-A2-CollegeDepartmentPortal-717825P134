@@ -4,10 +4,24 @@
 <main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
 <p class="error" th:if="${error}" th:text="${error}"></p>
 <h1>Course catalogue</h1>
-<form class="bar" action="/courses"><input name="q" aria-label="Search" placeholder="Course title or department" th:value="${q}"><button>Search</button><a href="/courses">Clear</a></form>
-<div class="panel"><table><tr><th>Code</th><th>Course</th><th>Credits</th><th>Semester</th><th>Room</th><th>Seats</th><th>Department</th><th>Actions</th></tr>
+<form class="bar" action="/courses" role="search"><input type="search" name="q" aria-label="Search by course title or department" placeholder="Course title or department" th:value="${q}"><button>Search</button><a th:unless="${q.isBlank()}" href="/courses">Clear search</a></form>
+<section class="panel edit" role="status" th:if="${!result.hasContent()}">
+  <div th:if="${result.totalElements > 0}">
+    <strong>This page has no courses</strong>
+    <p><a th:href="@{/courses(q=${q})}">Return to the first page</a> to see the available results.</p>
+  </div>
+  <div th:if="${result.totalElements == 0 and !q.isBlank()}">
+    <strong>No courses match your search</strong>
+    <p>Try part of a course title or department name, or <a href="/courses">show all courses</a>.</p>
+  </div>
+  <div th:if="${result.totalElements == 0 and q.isBlank()}">
+    <strong>No courses yet</strong>
+    <p><a href="/course">Add the first course</a>. If you need a department, <a href="/department">create one first</a>.</p>
+  </div>
+</section>
+<div class="panel" th:if="${result.hasContent()}"><table><tr><th>Code</th><th>Course</th><th>Credits</th><th>Semester</th><th>Room</th><th>Seats</th><th>Department</th><th>Actions</th></tr>
 <tr th:each="x : ${result.content}"><td th:text="${x.code}"></td><td th:text="${x.title}"></td><td th:text="${x.credits}"></td><td th:text="${x.semester}"></td><td th:text="${x.room}"></td><td th:text="${x.capacity}"></td><td th:text="${x.department.name}"></td><td><form class="actions" method="post" action="/course/delete" onsubmit="return confirm('Delete this record?')"><a th:href="@{/course(id=${x.id})}">Edit</a><button class="danger" name="id" th:value="${x.id}">Delete</button></form></td></tr></table></div>
-<nav><span th:text="|${result.totalElements} courses|"></span>
+<nav th:if="${result.hasContent()}" aria-label="Course pages"><span th:text="${result.totalElements == 1 ? '1 course' : result.totalElements + ' courses'}"></span>
 <a th:if="${result.hasPrevious()}" th:href="@{/courses(q=${q},page=${result.number - 1})}">Previous</a>
 <a th:if="${result.hasNext()}" th:href="@{/courses(q=${q},page=${result.number + 1})}">Next</a></nav>
 </main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>
