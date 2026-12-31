@@ -61,8 +61,8 @@ public class PortalController {
     String saveCourse(@Valid @ModelAttribute Course course,BindingResult errors,Model m) {
         if (!errors.hasErrors()) {
             try { service.save(course); return "redirect:/courses"; }
-            catch (IllegalArgumentException e) { errors.reject("credits",e.getMessage()); }
-            catch (DataIntegrityViolationException e) { errors.reject("code","Choose a unique course code."); }
+            catch (IllegalArgumentException e) { errors.rejectValue("credits","invalid.credits",e.getMessage()); }
+            catch (DataIntegrityViolationException e) { errors.rejectValue("code","invalid.code","Choose a unique course code."); }
         }
         m.addAttribute("departments",service.departments());
         return "course";
@@ -72,7 +72,7 @@ public class PortalController {
     String saveDepartment(@Valid @ModelAttribute Department department,BindingResult errors) {
         if (!errors.hasErrors()) {
             try { service.save(department); return "redirect:/departments"; }
-            catch (DataIntegrityViolationException e) { errors.reject("name","Choose a unique department name."); }
+            catch (DataIntegrityViolationException e) { errors.rejectValue("name","invalid.name","Choose a unique department name."); }
         }
         return "department";
     }
