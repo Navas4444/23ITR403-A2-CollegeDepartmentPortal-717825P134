@@ -2,16 +2,54 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
 <main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
-<p class="error" th:if="${error}" th:text="${error}"></p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
 <h1>Course details</h1>
 <form class="edit panel" action="/course" method="post" th:object="${course}">
 <input type="hidden" th:field="*{id}">
-<p class="error" th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
-<label>Code<input required th:field="*{code}" ></label>
-<label>Title<input required th:field="*{title}" ></label>
-<label>Credits (1–5)<input required th:field="*{credits}" type="number"></label>
-<label>Semester (1–8)<input required th:field="*{semester}" type="number"></label>
-<label>Room<input required th:field="*{room}" ></label>
-<label>Seat capacity (1–120)<input required th:field="*{capacity}" type="number"></label>
-<label>Department<select required th:field="*{department}"><option value="">Select department</option><option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option></select></label><button>Save course</button> <a href="/courses">Cancel</a></form>
+<div class="error" role="alert" tabindex="-1" autofocus th:if="${#fields.hasAnyErrors()}">
+  <strong>Check the highlighted fields before saving.</strong>
+  <p th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+</div>
+<label for="code">Course code
+  <input required th:field="*{code}" maxlength="20"
+    th:attr="aria-invalid=${#fields.hasErrors('code')},aria-describedby=${#fields.hasErrors('code') ? 'code-error' : null}" >
+</label>
+<p id="code-error" class="error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></p>
+
+<label for="title">Course title
+  <input required th:field="*{title}" maxlength="100"
+    th:attr="aria-invalid=${#fields.hasErrors('title')},aria-describedby=${#fields.hasErrors('title') ? 'title-error' : null}" >
+</label>
+<p id="title-error" class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+<label for="credits">Credits (1–5)
+  <input required th:field="*{credits}" min="1" max="5"
+    th:attr="aria-invalid=${#fields.hasErrors('credits')},aria-describedby=${#fields.hasErrors('credits') ? 'credits-error' : null}" type="number">
+</label>
+<p id="credits-error" class="error" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></p>
+
+<label for="semester">Semester (1–8)
+  <input required th:field="*{semester}" min="1" max="8"
+    th:attr="aria-invalid=${#fields.hasErrors('semester')},aria-describedby=${#fields.hasErrors('semester') ? 'semester-error' : null}" type="number">
+</label>
+<p id="semester-error" class="error" th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}"></p>
+
+<label for="room">Room
+  <input required th:field="*{room}" maxlength="20"
+    th:attr="aria-invalid=${#fields.hasErrors('room')},aria-describedby=${#fields.hasErrors('room') ? 'room-error' : null}" >
+</label>
+<p id="room-error" class="error" th:if="${#fields.hasErrors('room')}" th:errors="*{room}"></p>
+
+<label for="capacity">Seat capacity (1–120)
+  <input required th:field="*{capacity}" min="1" max="120"
+    th:attr="aria-invalid=${#fields.hasErrors('capacity')},aria-describedby=${#fields.hasErrors('capacity') ? 'capacity-error' : null}" type="number">
+</label>
+<p id="capacity-error" class="error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></p>
+
+<label for="department">Department
+  <select required th:field="*{department}" 
+    th:attr="aria-invalid=${#fields.hasErrors('department')},aria-describedby=${#fields.hasErrors('department') ? 'department-error' : null}"><option value="">Select department</option><option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option></select>
+</label>
+<p id="department-error" class="error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+<button>Save course</button> <a href="/courses">Cancel</a></form>
 </main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>

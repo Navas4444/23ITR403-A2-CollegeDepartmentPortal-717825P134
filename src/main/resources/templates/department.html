@@ -2,13 +2,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>College Department Portal</title><link rel="stylesheet" href="/style.css"></head><body>
 <main><header><strong>KCE / ACADEMICS</strong><nav><a href="/courses">Courses</a><a href="/departments">Departments</a><a class="btn" href="/course">+ Add course</a></nav></header>
-<p class="error" th:if="${error}" th:text="${error}"></p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
 <h1>Department details</h1>
 <form class="edit panel" action="/department" method="post" th:object="${department}">
 <input type="hidden" th:field="*{id}">
-<p class="error" th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
-<label>Name<input required th:field="*{name}" ></label>
-<label>Head of department<input required th:field="*{hod}" ></label>
-<label>Block<input required th:field="*{block}" ></label>
+<div class="error" role="alert" tabindex="-1" autofocus th:if="${#fields.hasAnyErrors()}">
+  <strong>Check the highlighted fields before saving.</strong>
+  <p th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+</div>
+<label for="name">Department name
+  <input required th:field="*{name}" maxlength="100"
+    th:attr="aria-invalid=${#fields.hasErrors('name')},aria-describedby=${#fields.hasErrors('name') ? 'name-error' : null}" >
+</label>
+<p id="name-error" class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+<label for="hod">Head of department
+  <input required th:field="*{hod}" maxlength="100"
+    th:attr="aria-invalid=${#fields.hasErrors('hod')},aria-describedby=${#fields.hasErrors('hod') ? 'hod-error' : null}" >
+</label>
+<p id="hod-error" class="error" th:if="${#fields.hasErrors('hod')}" th:errors="*{hod}"></p>
+
+<label for="block">Block
+  <input required th:field="*{block}" maxlength="50"
+    th:attr="aria-invalid=${#fields.hasErrors('block')},aria-describedby=${#fields.hasErrors('block') ? 'block-error' : null}" >
+</label>
+<p id="block-error" class="error" th:if="${#fields.hasErrors('block')}" th:errors="*{block}"></p>
+
 <button>Save department</button> <a href="/departments">Cancel</a></form>
 </main><footer>Navas A · 717825P134 <span th:text="|Server time · ${#dates.format(#dates.createNow(),'dd MMM yyyy HH:mm:ss z')}|"></span></footer></body></html>
